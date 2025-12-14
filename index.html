@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CUVAS Bahawalpur - Demo</title>
+  <style>
+    :root{--accent:#0b6b4f;--accent-2:#145c9e;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;margin:0;color:#222;line-height:1.4}
+    header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:18px 20px}
+    .container{max-width:1000px;margin:0 auto;padding:18px}
+    .brand{font-weight:700;font-size:20px}
+    nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .nav-right{margin-left:auto;display:flex;gap:8px}
+    .btn{background:#fff;color:var(--accent);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+    .hero{padding:36px 0;display:grid;grid-template-columns:1fr;gap:18px}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{margin:6px 0 0;color:#f0f6f5}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:10px}
+
+    section{padding:30px 0;border-bottom:1px solid #eee}
+    h2{margin:0 0 12px;font-size:20px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Degrees cards */
+    .degree{background:#fff;padding:14px;border-radius:10px;box-shadow:0 2px 8px rgba(10,10,10,0.04)}
+    .degree h3{margin:0 0 6px;font-size:16px}
+    .degree p{margin:0;font-size:14px;color:var(--muted)}
+
+    /* Departments list */
+    .departments{display:flex;flex-wrap:wrap;gap:10px}
+    .dept{background:#f7faf7;padding:10px 12px;border-radius:8px;border:1px solid #eef}
+
+    /* Portfolio */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .thumb{background:linear-gradient(135deg,#f7f9fa,#eef6f8);padding:14px;border-radius:10px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+    .thumb h4{margin:0 0 8px}
+    .thumb p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Events */
+    .event{display:flex;gap:12px;align-items:center;padding:10px;border-radius:8px;background:#fff;box-shadow:0 1px 6px rgba(10,10,10,0.03)}
+    .event .date{min-width:72px;text-align:center;padding:8px;border-radius:6px;background:#f1f8f3;font-weight:700;color:var(--accent)}
+    .event .meta{font-size:14px}
+
+    footer{padding:18px 0;color:#fff;background:#061826}
+
+    /* Responsive nav */
+    .hamburger{display:none;background:transparent;border:0;color:#fff;font-size:20px}
+    @media (max-width:760px){
+      nav{gap:8px}
+      .nav-items{display:none;width:100%;flex-direction:column;margin-top:10px}
+      .hamburger{display:block;margin-left:auto}
+      .hero{padding:20px 0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;gap:12px">
+      <div class="brand">Cholistan University of Veterinary &amp; Animal Sciences (Demo)</div>
+      <button class="hamburger" onclick="toggleNav()">☰</button>
+      <nav style="flex:1;align-items:center">
+        <div class="nav-items" id="navItems" style="display:flex;gap:12px">
+          <a href="#home" style="color:#fff;text-decoration:none">Home</a>
+          <a href="#about" style="color:#fff;text-decoration:none">About</a>
+          <a href="#degrees" style="color:#fff;text-decoration:none">Degrees</a>
+          <a href="#departments" style="color:#fff;text-decoration:none">Departments</a>
+          <a href="#portfolio" style="color:#fff;text-decoration:none">Portfolio</a>
+          <a href="#events" style="color:#fff;text-decoration:none">Events</a>
+          <a href="#contact" style="color:#fff;text-decoration:none">Contact</a>
+        </div>
+        <div class="nav-right">
+          <a class="btn" href="#admissions">Admissions</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero" style="background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0));border-radius:8px;padding:22px">
+      <div>
+        <h1>Welcome to CUVAS — Demo Site</h1>
+        <p class="muted">A simple demo website for the Cholistan University of Veterinary &amp; Animal Sciences, Bahawalpur — built for your assignment. Works directly from your phone or computer (no localhost required).</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <a href="#degrees" class="btn">View Degrees</a>
+          <a href="#portfolio" style="padding:8px 12px;border-radius:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.12);text-decoration:none">See Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About CUVAS (Demo)</h2>
+      <p class="muted">Cholistan University of Veterinary &amp; Animal Sciences (CUVAS) is a public university located in Bahawalpur, Punjab — focusing on education and research in veterinary and animal sciences. This demo page contains example content (degrees, departments, events, and student portfolio items) to help you complete your assignment.</p>
+    </section>
+
+    <section id="degrees">
+      <h2>Offered Degrees (Sample)</h2>
+      <div class="card-grid">
+        <div class="degree">
+          <h3>Doctor of Veterinary Medicine (DVM)</h3>
+          <p>5-year professional degree in veterinary medicine — clinical &amp; research training included.</p>
+        </div>
+        <div class="degree">
+          <h3>Bachelor of Science (Hons) in Animal Husbandry</h3>
+          <p>4-year program focusing on livestock management, breeding and nutrition.</p>
+        </div>
+        <div class="degree">
+          <h3>MSc / MS in Animal Sciences</h3>
+          <p>Postgraduate research programs with thesis and lab rotations.</p>
+        </div>
+        <div class="degree">
+          <h3>Short Courses &amp; Diplomas</h3>
+          <p>Certification courses for technicians and field staff (3–6 months).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments">
+      <h2>Departments (Example)</h2>
+      <div class="departments">
+        <div class="dept">Veterinary Clinical Sciences</div>
+        <div class="dept">Animal Nutrition</div>
+        <div class="dept">Livestock Management</div>
+        <div class="dept">Pathology &amp; Microbiology</div>
+        <div class="dept">Poultry Science</div>
+        <div class="dept">Biotechnology</div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <h2>Student / University Portfolio</h2>
+      <div class="portfolio-grid">
+        <div class="thumb">
+          <div>
+            <h4>Research: Camel Health Survey</h4>
+            <p>Field survey &amp; sample collection in Cholistan desert (team project).</p>
+          </div>
+          <div style="text-align:right"><a href="#" class="btn" style="padding:6px 10px">View</a></div>
+        </div>
+        <div class="thumb">
+          <div>
+            <h4>Vaccination Camp</h4>
+            <p>Community outreach: free vaccination and awareness camp.</p>
+          </div>
+          <div style="text-align:right"><a href="#" class="btn" style="padding:6px 10px">View</a></div>
+        </div>
+        <div class="thumb">
+          <div>
+            <h4>Lab: Parasitology Study</h4>
+            <p>Microscopy &amp; sample analysis from livestock.</p>
+          </div>
+          <div style="text-align:right"><a href="#" class="btn" style="padding:6px 10px">View</a></div>
+        </div>
+        <div class="thumb">
+          <div>
+            <h4>Student Club Event</h4>
+            <p>Annual inter-college science and culture fair.</p>
+          </div>
+          <div style="text-align:right"><a href="#" class="btn" style="padding:6px 10px">View</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <h2>Upcoming &amp; Past Events</h2>
+      <div style="display:grid;gap:10px">
+        <div class="event">
+          <div class="date">15<br><small>Dec</small></div>
+          <div class="meta">
+            <strong>Winter Research Seminar 2025</strong>
+            <div class="muted">Venue: Main Auditorium — Research talks and posters</div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">01<br><small>Nov</small></div>
+          <div class="meta">
+            <strong>Community Vaccination Drive</strong>
+            <div class="muted">Free vaccination for local livestock — Outreach program</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact (Demo)</h2>
+      <p class="muted">Cholistan University of Veterinary &amp; Animal Sciences — Demo Site. Replace these details with real contact information for assignments before submission.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+        <div style="min-width:200px;background:#fff;padding:12px;border-radius:8px">Address<br><small class="muted">Bahawalpur, Punjab, Pakistan</small></div>
+        <div style="min-width:200px;background:#fff;padding:12px;border-radius:8px">Phone<br><small class="muted">+92 300 0000000</small></div>
+        <div style="min-width:200px;background:#fff;padding:12px;border-radius:8px">Email<br><small class="muted">info@cuvas-demo.edu.pk</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div>© CUVAS Demo — Built for assignment</div>
+      <div class="muted">Made with ❤️ — Edit this template as you like</div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(){
+      var el = document.getElementById('navItems');
+      if(!el) return;
+      el.style.display = (el.style.display === 'flex') ? 'none' : 'flex';
+    }
+  </script>
+</body>
+</html>
+
+
